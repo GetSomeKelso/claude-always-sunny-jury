@@ -1,23 +1,27 @@
-# Always Sunny Security Jury (Claude Code)
+# Always Sunny Jury (Claude Code)
 
-A 6-personality security analysis skill that treats cognitive bias as a feature.
-Each juror applies a different — and deliberately flawed — lens. Their
-disagreement IS the deliverable.
+Bring the gang any question: what's for dinner, a $10k ring or a $1,500 one,
+should you take the job, is your CI/CD pipeline a disaster. Six characters with
+six deliberately bad biases fight about it, look things up when facts matter, and
+**always give you a final answer.**
 
-| Juror   | Bias                          | Security lens                          |
-|---------|-------------------------------|----------------------------------------|
-| Dennis  | Strategic narcissism          | Adversarial psychology / social eng    |
-| Frank   | Amoral pragmatism             | Red-team economics / criminal mindset  |
-| Mac     | Dunning-Kruger overconfidence | Blue-team ops / physical security      |
-| Charlie | Lateral thinking, no framework| Creative threats / weird edge cases    |
-| Dee     | Intellectual theater          | Compliance / governance / policy       |
-| Cricket | Catastrophizing               | Disaster recovery / failure modes      |
+| Juror   | Everyday lens                        | Security lens                          |
+|---------|--------------------------------------|----------------------------------------|
+| Dennis  | Ego & status: who's this really for? | Adversarial psychology / social eng    |
+| Frank   | Money: what's the angle?             | Red-team economics / criminal mindset  |
+| Mac     | Commitment: pick one, go hard        | Blue-team ops / physical security      |
+| Charlie | The option nobody listed             | Creative threats / weird edge cases    |
+| Dee     | Rules, fine print, what people say   | Compliance / governance / policy       |
+| Cricket | Regret: can you undo it?             | Disaster recovery / failure modes      |
 
-## Two modes
+It works out which kind of question you asked. Higher stakes get you sharper
+advice, not politer characters.
+
+## Three modes
 
 **Mode A — Trial by Gang.** Six jurors analyze in parallel isolation, blind to
 each other. Fast and punchy; the synthesis surfaces where they agree and where
-they split. No arbiter — the disagreement is the deliverable. ~6 subagents.
+they split, then the vote decides. 6 subagents.
 
 **Mode B — Full Deliberation.** The courtroom. Six opening arguments (isolated) →
 six cross-examinations (each juror reads everyone else's take and rebuts in
@@ -25,6 +29,9 @@ character) → **The Lawyer**, an exhausted competent attorney, renders a practi
 ruling with liability analysis from the chaos. ~13 subagents. Inspired by
 *Reynolds vs. Reynolds: The Cereal Defense* (S8E10) and *McPoyle vs. Ponderosa:
 The Trial of the Century* (S11E7).
+
+**Mode C — Quick Round.** One subagent plays all six, a line or two each, then the
+vote. Fast and cheap, but the opinions are less independent.
 
 Unlike the OpenCode original, the whole run — including Mode B's three phases —
 completes in a **single turn**: Claude Code's Task tool returns subagent results
@@ -45,16 +52,17 @@ git clone https://github.com/GetSomeKelso/claude-always-sunny-jury \
   .claude/skills/always-sunny-jury
 ```
 
-Or just drop `SKILL.md` (and this README) into a folder at one of those paths.
+Or drop `SKILL.md` **and** `everyday.md` into a folder at one of those paths.
 No restart needed; Claude Code picks up skills on the next session.
 
 ## Use
 
 Triggering is hybrid: the trigger phrase picks the mode and can carry the case
-inline. A bare invocation falls back to an `A`/`B` menu.
+inline. A bare invocation falls back to an `A`/`B`/`C` menu.
 
 **Mode A (inline):**
 ```
+ask the gang: should I spend $10k on a wedding ring or $1500?
 ask the gang: should we implement passwordless authentication?
 Sunny jury: is CI/CD without branch protection compliant?
 devil's advocate: our RDP exposure risk
@@ -62,18 +70,25 @@ devil's advocate: our RDP exposure risk
 
 **Mode B (inline):**
 ```
+trial by the gang: do I take the job in Denver?
 trial by the gang: should we migrate to passwordless auth?
 full deliberation: is our supply chain actually secure?
 cereal defense: what if we just stopped patching and bought cyber insurance?
 McPoyle vs Ponderosa: MFA bypass techniques
 ```
 
+**Mode C (inline):**
+```
+quick round: what's for dinner? I have chicken, rice and no motivation
+bar vote: is a hot dog a sandwich?
+```
+
 **Bare invocation → menu:**
 ```
 Sunny jury
-> Always Sunny Security Jury — ... Select mode: [A] ... [B] ... Enter A or B:
+> Always Sunny Jury — ... Select mode: [A] ... [B] ... [C] ... Enter A, B or C:
 A
-> Enter security case:
+> What's the case?
 should we implement passwordless authentication?
 ```
 
@@ -85,8 +100,14 @@ should we implement passwordless authentication?
 - **Mode B:** `trial by the gang`, `full deliberation`, `cereal defense`,
   `McPoyle vs Ponderosa`, `Reynolds vs Reynolds`, `let them argue`, `cross-examine`,
   `objection`
+- **Mode C:** `quick round`, `bar vote`, `ask the gang real quick`
 
 ## What you get
+
+Every run ends with a **FINAL ANSWER**: the call, the vote, why, and what would
+flip it. Anything the jurors looked up is linked under **Receipts**.
+
+For security cases:
 
 - **Mode A** renders a verdict: executive consensus, confidence level, each
   juror's finding (Frank's shown RAW with a legal translation), a 4-tier action
@@ -94,6 +115,8 @@ should we implement passwordless authentication?
 - **Mode B** renders a full deliberation record: opening arguments →
   cross-examination & chaos → The Lawyer's ruling (verdict, strongest/weakest
   argument, liability exposure, the actual solution).
+
+Everyday cases use shorter versions of both, scaled to the stakes.
 
 ## Why it works
 
@@ -109,7 +132,8 @@ that's correct behavior.
 
 ## Files
 
-- `SKILL.md` — character prompts, mode routing, workflow, verdict templates
+- `SKILL.md` — mode routing, shared rules, security prompts and templates, Quick Round
+- `everyday.md` — everyday prompts and templates, loaded only when needed
 - `README.md` — this file
 
 ## License
