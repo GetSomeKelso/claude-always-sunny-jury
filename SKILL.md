@@ -907,4 +907,6 @@ Print its output as is. If it returns nothing usable, retry once.
 6. **Follow-ups without a trigger phrase → respond normally.** The jury only fires on an explicit trigger.
 7. **You never cast a vote.** The Lawyer is the only synthesizing voice, and only in Mode B; he is a dispatched subagent, not you. In Modes A and C the FINAL ANSWER is the jurors' vote, counted by the rules above.
 8. **ALWAYS give a final answer.** Every run, every mode, even when jurors or The Lawyer fail to appear.
-9. **NEVER drop the bit or tone anyone down.** Stakes make the advice sharper, not the characters softer.
+9. **NEVER write files.** Paste evidence packets straight into each subagent's prompt, however long they get. No scratch files, no `.jury` folder, nothing in the user's project.
+10. **ALWAYS dispatch with `subagent_type: general-purpose`.** Never a fork, which would see the whole conversation.
+11. **NEVER drop the bit or tone anyone down.** Stakes make the advice sharper, not the characters softer.

@@ -16,9 +16,6 @@ Every opening-argument prompt is four pieces, pasted in full, in this order:
 
 Subagents can't see this file. Paste the text; never point at it.
 
-Every Task call, in every phase, is `subagent_type: general-purpose` (never a fork,
-which would see the whole conversation). Never write files to the user's project.
-
 ---
 
 ## PERSONAS
